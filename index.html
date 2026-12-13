@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CREDPIN — Explore personal, home, business and mortgage finance possibilities.">
+    <meta name="theme-color" content="#050509">
+
+    <title>CREDPIN — Finance Beyond Limits</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- PARTICLE UNIVERSE -->
+    <div class="particle-universe" aria-hidden="true">
+        <canvas id="universeCanvas"></canvas>
+        <div class="universe-glow"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#home" class="brand">
+                <span class="brand-symbol">C</span>
+                <span>CRED<span class="brand-highlight">PIN</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#emi-calculator">EMI Calculator</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#process">How It Works</a>
+                <a href="#about">About</a>
+            </div>
+
+            <a href="#contact" class="nav-cta">
+                Enquire Now <span>↗</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero-section" id="home">
+            <div class="hero-topline">
+                <span class="live-indicator"></span>
+                A NEW DIMENSION OF FINANCIAL DISCOVERY
+            </div>
+
+            <div class="hero-content">
+                <p class="hero-overline">WELCOME TO CREDPIN</p>
+
+                <h1>
+                    Beyond Finance.
+                    <span>Beyond Limits.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your ambitions deserve a wider horizon.
+                    Discover financial possibilities for your
+                    personal goals, dream home and business future.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="button-primary">
+                        Apply Now <span>↗</span>
+                    </a>
+
+                    <a href="#emi-calculator" class="button-secondary">
+                        Calculate EMI
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-bottomline">
+                <span>PERSONAL FINANCE</span>
+                <span class="bottomline-divider"></span>
+                <span>HOME FINANCE</span>
+                <span class="bottomline-divider"></span>
+                <span>BUSINESS FINANCE</span>
+                <span class="bottomline-divider"></span>
+                <span>PROPERTY FINANCE</span>
+            </div>
+
+            <a href="#idea" class="scroll-indicator">
+                <span class="scroll-line"></span>
+                SCROLL TO EXPLORE
+            </a>
+        </section>
+
+        <!-- 01 / INTRODUCTION -->
+        <section class="intro-section" id="idea">
+            <div class="section-index">01 / THE IDEA</div>
+
+            <div class="intro-content">
+                <p class="section-eyebrow">FINANCE, REIMAGINED</p>
+
+                <h2>
+                    Every big move
+                    <span>starts with a possibility.</span>
+                </h2>
+
+                <p>
+                    Finding the right financial direction should feel
+                    clearer. CREDPIN brings different loan categories
+                    together so you can explore possibilities in one place.
+                </p>
+            </div>
+        </section>
+
+        <!-- 02 / EMI CALCULATOR -->
+        <section class="emi-section" id="emi-calculator">
+            <div class="section-index">02 / EMI CALCULATOR</div>
+
+            <div class="emi-heading">
+                <p class="section-eyebrow">PLAN YOUR FINANCES</p>
+                <h2>Calculate your <span>monthly EMI.</span></h2>
+                <p>Adjust the sliders to estimate your monthly loan instalment.</p>
+            </div>
+
+            <div class="emi-layout">
+                <div class="emi-controls">
+                    <div class="emi-control">
+                        <div class="emi-label">
+                            <label for="loanAmount">Loan Amount</label>
+                            <strong id="loanAmountValue">₹5,00,000</strong>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="loanAmount"
+                            min="50000"
+                            max="5000000"
+                            step="10000"
+                            value="500000"
+                        >
+
+                        <div class="emi-range">
+                            <span>₹50,000</span>
+                            <span>₹50,00,000</span>
+                        </div>
+                    </div>
+
+                    <div class="emi-control">
+                        <div class="emi-label">
+                            <label for="interestRate">Interest Rate (Annual)</label>
+                            <strong id="interestRateValue">10.5%</strong>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="interestRate"
+                            min="5"
+                            max="24"
+                            step="0.1"
+                            value="10.5"
+                        >
+
+                        <div class="emi-range">
+                            <span>5%</span>
+                            <span>24%</span>
+                        </div>
+                    </div>
+
+                    <div class="emi-control">
+                        <div class="emi-label">
+                            <label for="loanTenure">Loan Tenure</label>
+                            <strong id="loanTenureValue">5 Years</strong>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="loanTenure"
+                            min="1"
+                            max="30"
+                            step="1"
+                            value="5"
+                        >
+
+                        <div class="emi-range">
+                            <span>1 Year</span>
+                            <span>30 Years</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emi-result">
+                    <p class="emi-result-label">YOUR ESTIMATED MONTHLY EMI</p>
+                    <h3 id="emiResult">₹10,747</h3>
+
+                    <div class="emi-result-divider"></div>
+
+                    <div class="emi-result-row">
+                        <span>Loan Amount</span>
+                        <strong id="principalResult">₹5,00,000</strong>
+                    </div>
+
+                    <div class="emi-result-row">
+                        <span>Total Interest</span>
+                        <strong id="interestResult">₹1,44,820</strong>
+                    </div>
+
+                    <div class="emi-result-row">
+                        <span>Total Payment</span>
+                        <strong id="totalResult">₹6,44,820</strong>
+                    </div>
+
+                    <p class="emi-disclaimer">
+                        This is an illustrative estimate. Actual EMI may vary
+                        based on lender terms, fees and applicable interest rates.
+                    </p>
+
+                    <a href="#contact" class="button-primary emi-apply">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / FINANCIAL SOLUTIONS -->
+        <section class="solutions-section" id="solutions">
+            <div class="section-index">03 / EXPLORE</div>
+
+            <div class="solutions-heading">
+                <div>
+                    <p class="section-eyebrow">FOUR PATHS. ONE PLATFORM.</p>
+                    <h2>
+                        Find your
+                        <span>next direction.</span>
+                    </h2>
+                </div>
+
+                <p class="solutions-description">
+                    Explore the financial category that
+                    matches your next ambition.
+                </p>
+            </div>
+
+            <div class="solution-list">
+                <a href="#contact" class="solution-item" data-loan="Personal Loan">
+                    <span class="solution-number">01</span>
+                    <span class="solution-name">Personal Loan</span>
+                    <span class="solution-detail">For your personal goals</span>
+                    <span class="solution-arrow">↗</span>
+                </a>
+
+                <a href="#contact" class="solution-item" data-loan="Home Loan">
+                    <span class="solution-number">02</span>
+                    <span class="solution-name">Home Loan</span>
+                    <span class="solution-detail">For the place you call home</span>
+                    <span class="solution-arrow">↗</span>
+                </a>
+
+                <a href="#contact" class="solution-item" data-loan="Business Loan">
+                    <span class="solution-number">03</span>
+                    <span class="solution-name">Business Loan</span>
+                    <span class="solution-detail">For your next big move</span>
+                    <span class="solution-arrow">↗</span>
+                </a>
+
+                <a href="#contact" class="solution-item" data-loan="Mortgage Loan">
+                    <span class="solution-number">04</span>
+                    <span class="solution-name">Mortgage Loan</span>
+                    <span class="solution-detail">For property-backed finance</span>
+                    <span class="solution-arrow">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 04 / LOAN CATEGORY CARDS -->
+        <section class="loan-categories">
+            <div class="section-index">04 / LOAN SOLUTIONS</div>
+
+            <div class="loan-heading">
+                <p class="section-eyebrow">EXPLORE YOUR OPTIONS</p>
+                <h2>Finance for every <span>ambition.</span></h2>
+                <p>Explore loan categories that match your financial goals.</p>
+            </div>
+
+            <div class="loan-card-grid">
+                <article class="loan-card">
+                    <span class="loan-card-number">01 / PERSONAL</span>
+                    <div class="loan-card-icon">✦</div>
+                    <h3>Personal Loan</h3>
+                    <p>Explore finance options for personal needs and important life goals.</p>
+                    <div class="loan-card-bottom">
+                        <span>Flexible loan options</span>
+                        <a href="#contact" data-loan="Personal Loan">Apply <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="loan-card">
+                    <span class="loan-card-number">02 / HOME</span>
+                    <div class="loan-card-icon">⌂</div>
+                    <h3>Home Loan</h3>
+                    <p>Explore financing possibilities for purchasing or building your home.</p>
+                    <div class="loan-card-bottom">
+                        <span>Explore home finance</span>
+                        <a href="#contact" data-loan="Home Loan">Apply <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="loan-card">
+                    <span class="loan-card-number">03 / BUSINESS</span>
+                    <div class="loan-card-icon">↗</div>
+                    <h3>Business Loan</h3>
+                    <p>Discover funding possibilities for your business plans and growth.</p>
+                    <div class="loan-card-bottom">
+                        <span>Business finance options</span>
+                        <a href="#contact" data-loan="Business Loan">Apply <span>↗</span></a>
+                    </div>
+                </article>
+
+                <article class="loan-card">
+                    <span class="loan-card-number">04 / MORTGAGE</span>
+                    <div class="loan-card-icon">❖</div>
+                    <h3>Mortgage Loan</h3>
+                    <p>Unlock the value of your residential or commercial property for long-term funds.</p>
+                    <div class="loan-card-bottom">
+                        <span>Property-backed options</span>
+                        <a href="#contact" data-loan="Mortgage Loan">Apply <span>↗</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <p class="loan-card-note">
+                Interest rates, eligibility and loan terms depend on the
+                respective lending institution. No rate or approval is guaranteed.
+            </p>
+        </section>
+
+        <!-- 05 / PROCESS -->
+        <section class="process-section" id="process">
+            <div class="section-index">05 / HOW IT WORKS</div>
+
+            <p class="section-eyebrow">A SIMPLE THREE-STEP JOURNEY</p>
+
+            <h2>
+                From enquiry to
+                <span>the next step.</span>
+            </h2>
+
+            <p class="process-intro">
+                A clear process to help you explore suitable loan options.
+            </p>
+
+            <div class="process-list">
+                <div class="process-item">
+                    <span>01</span>
+                    <div>
+                        <h3>Submit Your Enquiry</h3>
+                        <p>Fill out the enquiry form with your basic details and loan requirements.</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <span>02</span>
+                    <div>
+                        <h3>Verification & Review</h3>
+                        <p>Your submitted details can be reviewed and shared with a relevant lending partner, subject to your consent.</p>
+                    </div>
+                </div>
+
+                <div class="process-item">
+                    <span>03</span>
+                    <div>
+                        <h3>Lender Decision</h3>
+                        <p>The bank or NBFC assesses your application and decides eligibility, terms and disbursement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="process-disclaimer">
+                Loan approval and disbursement are subject to the respective lender's
+                verification, eligibility criteria and final decision.
+            </p>
+        </section>
+
+        <!-- 06 / TRUST & TRANSPARENCY -->
+        <section class="trust-section" id="trust">
+            <div class="section-index">06 / TRUST & TRANSPARENCY</div>
+
+            <p class="section-eyebrow">CLARITY COMES FIRST</p>
+
+            <h2>
+                Finance decisions
+                <span>deserve clarity.</span>
+            </h2>
+
+            <p class="trust-description">
+                CREDPIN helps you explore loan enquiries with a transparent
+                process. Final loan decisions always remain with the lender.
+            </p>
+
+            <div class="trust-grid">
+                <article class="trust-card">
+                    <span class="trust-icon">◎</span>
+                    <h3>Clear Information</h3>
+                    <p>
+                        Understand the enquiry process, estimated EMI
+                        and important loan conditions.
+                    </p>
+                </article>
+
+                <article class="trust-card">
+                    <span class="trust-icon">◇</span>
+                    <h3>Lender-Led Decisions</h3>
+                    <p>
+                        Banks and NBFCs independently assess eligibility,
+                        interest rates and loan approval.
+                    </p>
+                </article>
+
+                <article class="trust-card">
+                    <span class="trust-icon">⌁</span>
+                    <h3>Your Consent Matters</h3>
+                    <p>
+                        Your enquiry details should only be shared with
+                        relevant lending partners with your consent.
+                    </p>
+                </article>
+            </div>
+
+            <p class="trust-note">
+                CREDPIN is a loan enquiry platform, not a bank or NBFC.
+                Loan approval, interest rates and disbursement are not guaranteed.
+            </p>
+        </section>
+
+        <!-- 07 / ABOUT -->
+        <section class="about-section" id="about">
+            <div class="section-index">07 / ABOUT CREDPIN</div>
+
+            <p class="section-eyebrow">OUR PURPOSE</p>
+
+            <h2>
+                Making financial
+                <span>discovery simpler.</span>
+            </h2>
+
+            <p class="about-description">
+                CREDPIN is a digital loan discovery and enquiry platform.
+                We help people explore different finance categories
+                and understand where their financial journey may begin.
+            </p>
+        </section>
+
+        <!-- CONTACT & ENQUIRY FORM -->
+        <section class="contact-section" id="contact">
+            <p class="section-eyebrow">YOUR NEXT MOVE STARTS HERE</p>
+
+            <h2>
+                Think beyond.
+                <span>Start your enquiry.</span>
+            </h2>
+
+            <p>
+                Share your basic requirement below or reach out directly at
+                <a href="mailto:contact@credpin.in" class="inline-email">contact@credpin.in</a>.
+            </p>
+
+            <form class="enquiry-form" id="enquiryForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Mobile Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+91 98765 43210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanCategory">Loan Category</label>
+                        <select id="loanCategory" name="loanCategory" required>
+                            <option value="Personal Loan">Personal Loan</option>
+                            <option value="Home Loan">Home Loan</option>
+                            <option value="Business Loan">Business Loan</option>
+                            <option value="Mortgage Loan">Mortgage Loan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requiredAmount">Required Amount (₹)</label>
+                        <input type="text" id="requiredAmount" name="requiredAmount" placeholder="e.g. ₹5,00,000" required>
+                    </div>
+                </div>
+
+                <label class="consent-check">
+                    <input type="checkbox" id="consentBox" required>
+                    <span>I consent to CREDPIN reviewing my enquiry details and connecting me with relevant lending partners.</span>
+                </label>
+
+                <button type="submit" class="button-primary form-submit">
+                    Submit Loan Enquiry <span>↗</span>
+                </button>
+
+                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <a href="#home" class="brand">
+                <span class="brand-symbol">C</span>
+                <span>CRED<span class="brand-highlight">PIN</span></span>
+            </a>
+
+            <p>Finance Beyond Limits.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="currentYear">2026</span> CREDPIN.
+                All rights reserved.
+            </p>
+
+            <p>
+                CREDPIN is a loan discovery and enquiry platform,
+                not a bank, NBFC or lender. Loan eligibility and approval
+                are determined by the relevant lending institution.
+            </p>
+
+            <a href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a
+        href="#contact"
+        class="whatsapp-float"
+        aria-label="Contact CREDPIN"
+        title="Enquire with CREDPIN"
+    >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8Zm0 27.5a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
+        </svg>
+        <span>Enquire Now</span>
+    </a>
+
+</body>
+</html>
